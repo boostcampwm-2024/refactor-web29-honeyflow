@@ -1,24 +1,21 @@
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS production
 
 WORKDIR /app
 
-RUN apk add --no-cache python3 make g++ && npm install -g pnpm
+RUN npm install -g pnpm@11.7.0
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
-COPY ./packages/collaborative ./packages/collaborative/
-COPY ./packages/shared ./packages/shared/
+COPY packages/shared/package.json packages/shared/
+COPY packages/database/package.json packages/database/
+COPY packages/collaborative/package.json packages/collaborative/
+RUN pnpm install --frozen-lockfile --prod --ignore-scripts --filter collaborative...
 
-RUN HUSKY=0 pnpm install --frozen-lockfile
-
-RUN cd ./packages/collaborative && pnpm build
-
-FROM node:20-alpine AS production
-
-WORKDIR /app
-
-COPY --from=builder /app .
+COPY packages/shared packages/shared
+COPY packages/database packages/database
+COPY packages/collaborative packages/collaborative
 
 WORKDIR /app/packages/collaborative
 
-EXPOSE 3000
+ENV NODE_ENV=production
+EXPOSE 9001 9002
 
-CMD ["node", "dist/main"]
+CMD ["node", "src/main.ts"]

@@ -1,3 +1,7 @@
 {
-  "name": "shared"
+  "name": "shared",
+  "private": true,
+  "exports": {
+    "./types": "./types/index.ts"
+  }
 }
