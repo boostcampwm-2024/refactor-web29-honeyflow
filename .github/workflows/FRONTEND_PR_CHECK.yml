@@ -2,35 +2,35 @@ name: Frontend PR Check
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'packages/frontend/**'
-      - 'packages/shared/**'
+      - "packages/frontend/**"
+      - "packages/shared/**"
 
 jobs:
   build-check:
     if: contains(github.head_ref, 'dev-fe')
     runs-on: ubuntu-latest
-    
+
     # Checks API 권한
     permissions:
       checks: write
-      
+
     steps:
       - uses: actions/checkout@v3
-      
+
       - uses: pnpm/action-setup@v2
         with:
-          version: 9.4.0
-      
+          version: 11.7.0
+
       - uses: actions/setup-node@v3
         with:
-          node-version: '22.9.0'
-          cache: 'pnpm'
-      
+          node-version-file: ".node-version"
+          cache: "pnpm"
+
       - name: Install dependencies
         run: pnpm install
-      
+
       - name: Build frontend
         id: build
         working-directory: packages/frontend
@@ -42,7 +42,7 @@ jobs:
         with:
           script: |
             const buildOutcome = '${{ steps.build.outcome }}';
-            
+
             await github.rest.checks.create({
               owner: context.repo.owner,
               repo: context.repo.name,
