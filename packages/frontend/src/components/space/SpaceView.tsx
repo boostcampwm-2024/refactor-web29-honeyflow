@@ -1,10 +1,9 @@
+import * as Popover from "@radix-ui/react-popover";
+import Konva from "konva";
+import type { KonvaEventObject } from "konva/lib/Node";
 import React, { useEffect } from "react";
 import { Group, Layer, Stage } from "react-konva";
 import { Html } from "react-konva-utils";
-
-import * as Popover from "@radix-ui/react-popover";
-import Konva from "konva";
-import { KonvaEventObject } from "konva/lib/Node";
 import type { Node } from "shared/types";
 
 import { createNote } from "@/api/note";
@@ -12,20 +11,21 @@ import { createSpace } from "@/api/space";
 import Edge from "@/components/Edge";
 import { HeadNode, NoteNode, SubspaceNode } from "@/components/Node";
 import useAutofit from "@/hooks/useAutofit";
+import useCanvasGrid from "@/hooks/useCanvasGrid";
 import useSpaceInteractions from "@/hooks/useSpaceInteractions";
 import useSpaceSelection from "@/hooks/useSpaceSelection";
 import useYjsSpace from "@/hooks/useYjsSpace";
 import { useZoomSpace } from "@/hooks/useZoomSpace";
 
 import PointerLayer from "../PointerLayer";
+import SpaceContextMenuWrapper from "./context-menu/SpaceContextMenuWrapper";
 import GooeyNode from "./GooeyNode";
 import { MemoizedNearIndicator } from "./NearNodeIndicator";
 import PaletteMenu from "./PaletteMenu";
-import SpaceContextMenuWrapper from "./context-menu/SpaceContextMenuWrapper";
 
 interface SpaceViewProps {
   spaceId: string;
-  autofitTo?: Element | React.RefObject<Element>;
+  autofitTo?: Element | React.RefObject<Element | null>;
 }
 
 const dragBoundFunc = function (this: Konva.Node) {
@@ -35,6 +35,7 @@ const dragBoundFunc = function (this: Konva.Node) {
 export default function SpaceView({ spaceId, autofitTo }: SpaceViewProps) {
   const stageRef = React.useRef<Konva.Stage>(null);
   const stageSize = useAutofit(autofitTo);
+  useCanvasGrid(stageRef);
   const { zoomSpace, handleTouchMove, handleTouchEnd } = useZoomSpace({
     stageRef,
   });
@@ -74,7 +75,7 @@ export default function SpaceView({ spaceId, autofitTo }: SpaceViewProps) {
               name,
               src: res.urlPath.toString(),
             },
-            parentNode.id,
+            parentNode.id
           );
         });
         return;
@@ -94,7 +95,7 @@ export default function SpaceView({ spaceId, autofitTo }: SpaceViewProps) {
               name,
               src: res.urlPath.toString(),
             },
-            parentNode.id,
+            parentNode.id
           );
         });
         return;
@@ -108,7 +109,7 @@ export default function SpaceView({ spaceId, autofitTo }: SpaceViewProps) {
           name,
           src: "",
         },
-        parentNode.id,
+        parentNode.id
       );
     },
     createEdge: (fromNode, toNode) => {

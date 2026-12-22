@@ -1,37 +1,29 @@
 {
   "name": "web29-honeyflow",
   "version": "1.0.0",
-  "description": "",
-  "private": "true",
-  "scripts": {
-    "lint": "eslint --filter \"frontend,api\" lint",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "prepare": "husky"
-  },
-  "keywords": [],
-  "author": "",
+  "private": true,
   "license": "MIT",
-  "devDependencies": {
-    "@commitlint/cli": "^19.5.0",
-    "@commitlint/config-conventional": "^19.5.0",
-    "eslint": "^9.14.0",
-    "eslint-plugin-import": "^2.31.0",
-    "husky": "^9.1.6",
-    "lint-staged": "^15.2.10",
-    "prettier": "3.3.3",
-    "typescript": "^5.6.3",
-    "typescript-eslint": "^8.13.0",
-    "@eslint/eslintrc": "^3.1.0",
-    "@eslint/js": "^9.14.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-prettier": "^5.2.1"
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=24"
   },
-  "dependencies": {},
-  "lint-staged": {
-    "src/**/*.{js,jsx,ts,tsx}": [
-      "eslint --cache --fix",
-      "prettier --cache --write"
-    ]
+  "scripts": {
+    "prepare": "husky",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:frontend": "turbo run dev --filter=frontend",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check . --diagnostic-level=error --max-diagnostics=200",
+    "lint:fix": "biome check . --diagnostic-level=error --max-diagnostics=200 --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "turbo": "^2.11.13",
+    "typescript": "catalog:"
   }
 }

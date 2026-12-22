@@ -1,11 +1,11 @@
-import React from "react";
+import type React from "react";
 
 import { deleteSpace, updateSpace } from "@/api/space";
 import { ContextMenu, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { prompt } from "@/lib/prompt-dialog";
 
 import CustomContextMenu from "./CustomContextMenu";
-import {
+import type {
   ContextMenuActions,
   ContextMenuItemConfig,
   SelectionState,
@@ -45,7 +45,7 @@ export default function SpaceContextMenuWrapper({
               {
                 name: "nodeNewName",
                 label: "이름",
-              },
+              }
             );
             if (!nodeNewName) return;
 

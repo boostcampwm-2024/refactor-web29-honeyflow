@@ -1,16 +1,22 @@
-import { ReactNode, useEffect, useRef, useState } from "react";
-import { Circle, Group, KonvaNodeEvents, Text } from "react-konva";
-import { useNavigate } from "react-router-dom";
-
-import Konva from "konva";
-import {
+import type Konva from "konva";
+import type {
   KonvaEventObject,
   Node as KonvaNode,
   NodeConfig,
 } from "konva/lib/Node";
-import { Vector2d } from "konva/lib/types";
+import type { Vector2d } from "konva/lib/types";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Circle, Group, type KonvaNodeEvents, Text } from "react-konva";
+import { useNavigate } from "react-router";
+
+import {
+  NODE_FONT_FAMILY,
+  NODE_SHADOW,
+  NODE_TEXT_COLOR,
+} from "@/utils/nodeStyle";
 
 const RADIUS = 64;
+const TEXT_WIDTH = RADIUS * 1.6;
 const MORE_BUTTON_RADIUS = 12;
 
 type NodeProps = {
@@ -45,15 +51,9 @@ type NodeCircleProps = {
   radius: number;
   fill: string;
   stroke?: string;
-  shadowColor?: string;
 };
 
-Node.Circle = function NodeCircle({
-  radius,
-  fill,
-  stroke,
-  shadowColor = "#F9D46B",
-}: NodeCircleProps) {
+Node.Circle = function NodeCircle({ radius, fill, stroke }: NodeCircleProps) {
   return (
     <Circle
       x={0}
@@ -61,7 +61,9 @@ Node.Circle = function NodeCircle({
       radius={radius}
       fill={fill}
       stroke={stroke}
-      shadowColor={shadowColor}
+      strokeWidth={1.5}
+      shadowOffsetY={4}
+      {...NODE_SHADOW}
     />
   );
 };
@@ -94,6 +96,8 @@ Node.Text = function NodeText({
   return (
     <Text
       ref={ref}
+      fontFamily={NODE_FONT_FAMILY}
+      fill={NODE_TEXT_COLOR}
       fontSize={fontSize}
       fontStyle={fontStyle}
       offset={offset}
@@ -180,11 +184,11 @@ export type HeadNodeProps = {
 export function HeadNode({ id, name, ...rest }: HeadNodeProps) {
   return (
     <Node id={id} x={0} y={0} draggable {...rest}>
-      <Node.Circle radius={RADIUS} fill="#FFD000" />
+      <Node.Circle radius={RADIUS} fill="#FFC21F" />
       <Node.Text
-        width={RADIUS * 2}
-        fontSize={16}
-        fontStyle="700"
+        width={TEXT_WIDTH}
+        fontSize={15}
+        fontStyle="600"
         content={name}
       />
     </Node>
@@ -226,8 +230,8 @@ export function NoteNode({
       onContextMenu={onContextMenu}
       {...rest}
     >
-      <Node.Circle radius={RADIUS} fill="#FAF9F7" stroke="#DED8D3" />
-      <Node.Text width={RADIUS * 2} fontSize={16} content={name} />
+      <Node.Circle radius={RADIUS} fill="#FFFFFF" stroke="#E7E1D9" />
+      <Node.Text width={TEXT_WIDTH} fontSize={15} content={name} />
       <Node.MoreButton onTap={onContextMenu} content="⋮" />
     </Node>
   );
@@ -262,11 +266,11 @@ export function SubspaceNode({
       onContextMenu={onContextMenu}
       {...rest}
     >
-      <Node.Circle radius={RADIUS} fill="#FFF4BB" stroke="#F9D46B" />
+      <Node.Circle radius={RADIUS} fill="#FFF3CC" stroke="#F7D774" />
       <Node.Text
-        width={RADIUS * 2}
-        fontSize={16}
-        fontStyle="700"
+        width={TEXT_WIDTH}
+        fontSize={15}
+        fontStyle="600"
         content={name}
       />
       <Node.MoreButton onTap={onContextMenu} content="⋮" />

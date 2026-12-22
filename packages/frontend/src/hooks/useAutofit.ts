@@ -1,7 +1,7 @@
-import { RefObject, useEffect, useState } from "react";
+import { type RefObject, useEffect, useState } from "react";
 
 export default function useAutofit<T extends Element>(
-  container: RefObject<T> | T | undefined,
+  container: RefObject<T | null> | T | undefined
 ) {
   const [size, setSize] = useState({ width: 0, height: 0 });
 

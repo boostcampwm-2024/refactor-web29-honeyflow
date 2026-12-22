@@ -1,6 +1,5 @@
-import { useRef, useState } from "react";
-
 import { CheckIcon, ClipboardCopyIcon } from "lucide-react";
+import { useRef, useState } from "react";
 
 import { cn, copyToClipboard } from "@/lib/utils";
 
@@ -30,7 +29,7 @@ export default function SpaceShareAlertContent() {
   return (
     <div>
       <div>아래 주소를 공유해주세요</div>
-      <pre className="p-2 mt-4 rounded-md bg-muted text-muted-foreground select-all text-wrap">
+      <pre className="mt-4 select-all text-wrap break-all rounded-lg border bg-muted p-3 text-xs text-muted-foreground">
         {window.location.href}
       </pre>
       <div className="mt-4 text-right">

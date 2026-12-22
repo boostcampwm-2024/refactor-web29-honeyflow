@@ -27,21 +27,13 @@ services:
       dockerfile: ./packages/collaborative/Dockerfile
     container_name: collaborative-room1
     ports:
-      - "3001:3001"
       - "9001:9001"
     depends_on:
       redis:
         condition: service_healthy
-      mysql:
-        condition: service_healthy
       mongodb:
         condition: service_healthy
     environment:
-      - MYSQL_HOST=mysql-container
-      - MYSQL_PORT=3306
-      - MYSQL_DATABASE=dev_db
-      - MYSQL_PASSWORD=1234
-      - MYSQL_USER=honey
       - NODE_ENV=dev
       - MONGO_HOST=mongodb-container
       - MONGO_USER=honey
@@ -63,21 +55,13 @@ services:
       dockerfile: ./packages/collaborative/Dockerfile
     container_name: collaborative-room2
     ports:
-      - "3002:3002"
       - "9002:9002"
     depends_on:
       redis:
         condition: service_healthy
-      mysql:
-        condition: service_healthy
       mongodb:
         condition: service_healthy
     environment:
-      - MYSQL_HOST=mysql-container
-      - MYSQL_PORT=3306
-      - MYSQL_DATABASE=dev_db
-      - MYSQL_PASSWORD=1234
-      - MYSQL_USER=honey
       - NODE_ENV=dev
       - MONGO_HOST=mongodb-container
       - MONGO_USER=honey

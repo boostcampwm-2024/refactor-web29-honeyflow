@@ -1,9 +1,5 @@
-import {
-  FormEventHandler,
-  ReactNode,
-  isValidElement,
-  useSyncExternalStore,
-} from "react";
+import { overlay } from "overlay-kit";
+import { type FormEventHandler, isValidElement, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -25,114 +21,80 @@ type PromptField<N extends string> = {
   defaultValue?: string;
 };
 
-const subscribers = new Set<() => void>();
-
-let promptContents: {
-  open: boolean;
-  title?: ReactNode;
-  description?: ReactNode;
-  fields?: PromptField<string>[];
-  onSubmit?: (data: Record<string, string>) => void;
-  onCancel?: () => void;
-} = {
-  open: false,
+type PromptFormProps = {
+  fields: PromptField<string>[];
+  onSubmit: (data: Record<string, string>) => void;
+  onCancel: () => void;
 };
 
-function setPrompt(update: Omit<typeof promptContents, "open">) {
-  promptContents = { ...update, open: true };
-  subscribers.forEach((fn) => fn());
-}
-function closePrompt() {
-  promptContents = { ...promptContents, open: false };
-  subscribers.forEach((fn) => fn());
+function PromptForm({ fields, onSubmit, onCancel }: PromptFormProps) {
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    const data: Record<string, string> = {};
+    new FormData(e.currentTarget).forEach((value, key) => {
+      data[key] = value.toString();
+    });
+    onSubmit(data);
+  };
+
+  return (
+    <form className="grid gap-5" onSubmit={handleSubmit}>
+      {fields.map(({ label, name, ...inputProps }) => (
+        <div key={name} className="grid gap-2">
+          <Label htmlFor={name}>{label}</Label>
+          <Input id={name} name={name} autoComplete="off" {...inputProps} />
+        </div>
+      ))}
+      <DialogFooter>
+        <Button type="button" variant="ghost" onClick={onCancel}>
+          취소
+        </Button>
+        <Button type="submit">확인</Button>
+      </DialogFooter>
+    </form>
+  );
 }
 
-export async function prompt<NS extends string>(
+/** 사용자가 확인하면 입력값으로 이행하고, 닫으면 거부한다. */
+export function prompt<NS extends string>(
   title: ReactNode | undefined,
   description: ReactNode | undefined,
   ...fields: PromptField<NS>[]
 ) {
   return new Promise<Record<NS, string>>((resolve, reject) => {
-    setPrompt({
-      title,
-      description,
-      fields,
-      onSubmit: resolve,
-      onCancel: reject,
+    overlay.open(({ isOpen, close, unmount }) => {
+      const handleCancel = () => {
+        reject();
+        close();
+      };
+
+      return (
+        <Dialog open={isOpen} onOpenChange={(open) => !open && handleCancel()}>
+          <DialogContent
+            aria-describedby={undefined}
+            onCloseAutoFocus={unmount}
+          >
+            <DialogHeader>
+              {title && <DialogTitle>{title}</DialogTitle>}
+              {description && (
+                <DialogDescription asChild={isValidElement(description)}>
+                  {description}
+                </DialogDescription>
+              )}
+            </DialogHeader>
+            {fields.length > 0 && (
+              <PromptForm
+                fields={fields}
+                onSubmit={(data) => {
+                  resolve(data as Record<NS, string>);
+                  close();
+                }}
+                onCancel={handleCancel}
+              />
+            )}
+          </DialogContent>
+        </Dialog>
+      );
     });
   });
-}
-
-export function PromptDialogPortal() {
-  const getSnapshot = () => promptContents;
-
-  const data = useSyncExternalStore((onStoreChange) => {
-    subscribers.add(onStoreChange);
-    return () => {
-      subscribers.delete(onStoreChange);
-    };
-  }, getSnapshot);
-
-  const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const data: Record<string, string> = {};
-    formData.forEach((value, key) => {
-      data[key] = value.toString();
-    });
-
-    promptContents.onSubmit?.(data);
-    closePrompt();
-  };
-
-  return (
-    <Dialog
-      open={data.open}
-      onOpenChange={(open) => {
-        if (!open) {
-          promptContents.onCancel?.();
-          closePrompt();
-        }
-      }}
-    >
-      <DialogContent aria-describedby={undefined}>
-        <DialogHeader>
-          {data?.title && <DialogTitle>{data?.title}</DialogTitle>}
-          {data?.description && (
-            <DialogDescription asChild={isValidElement(data.description)}>
-              {data.description}
-            </DialogDescription>
-          )}
-        </DialogHeader>
-        {Boolean(data?.fields?.length) && (
-          <form onSubmit={handleSubmit}>
-            <div className="grid gap-4 py-4">
-              {data.fields?.map(
-                ({ label, name, placeholder, type, defaultValue }) => (
-                  <div
-                    key={name}
-                    className="grid grid-cols-4 items-center gap-4"
-                  >
-                    <Label htmlFor={name} className="text-right">
-                      {label}
-                    </Label>
-                    <Input
-                      name={name}
-                      className="col-span-3"
-                      placeholder={placeholder}
-                      type={type}
-                      defaultValue={defaultValue}
-                    />
-                  </div>
-                ),
-              )}
-            </div>
-            <DialogFooter>
-              <Button type="submit">확인</Button>
-            </DialogFooter>
-          </form>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
 }

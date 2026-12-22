@@ -1,24 +1,17 @@
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS production
 
 WORKDIR /app
 
-RUN apk add --no-cache python3 make g++ && npm install -g pnpm
+RUN npm install -g pnpm@11.7.0
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
-COPY ./packages/loadbalancer ./packages/loadbalancer/
-COPY ./packages/shared ./packages/shared/
+COPY packages/loadbalancer/package.json packages/loadbalancer/
+RUN pnpm install --frozen-lockfile --prod --ignore-scripts --filter loadbalancer...
 
-RUN HUSKY=0 pnpm install --frozen-lockfile
-
-RUN cd ./packages/loadbalancer && pnpm build
-
-FROM node:20-alpine AS production
-
-WORKDIR /app
-
-COPY --from=builder /app .
+COPY packages/loadbalancer packages/loadbalancer
 
 WORKDIR /app/packages/loadbalancer
 
+ENV NODE_ENV=production
 EXPOSE 4242
 
-CMD ["node", "dist/main"]
+CMD ["node", "src/main.ts"]

@@ -1,4 +1,4 @@
-import { Node } from "shared/types";
+import type { Node } from "shared/types";
 
 export type ContextMenuItemConfig = {
   label: string;

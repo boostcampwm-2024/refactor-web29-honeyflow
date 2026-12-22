@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
-
 import { MoveLeftIcon } from "lucide-react";
+import { Link } from "react-router";
 
 import ErrorSection from "@/components/ErrorSection";
 import { Button } from "@/components/ui/button";

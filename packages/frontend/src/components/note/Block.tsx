@@ -1,11 +1,10 @@
-import { useEffect, useRef } from "react";
-
 import { BlockProvider } from "@milkdown/kit/plugin/block";
 import { useInstance } from "@milkdown/react";
+import { useEffect, useRef } from "react";
 
 export const BlockView = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const tooltipProvider = useRef<BlockProvider>();
+  const tooltipProvider = useRef<BlockProvider>(undefined);
 
   const [loading, get] = useInstance();
 

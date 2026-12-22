@@ -1,6 +1,5 @@
+import type { Vector2d } from "konva/lib/types";
 import { Circle, Shape } from "react-konva";
-
-import { Vector2d } from "konva/lib/types";
 
 import { getDistanceFromPoints } from "@/lib/utils";
 
@@ -77,7 +76,7 @@ export default function GooeyConnection({
             ctrl2.x,
             ctrl2.y,
             end1.x,
-            end1.y,
+            end1.y
           );
           context.lineTo(end2.x, end2.y);
           context.bezierCurveTo(
@@ -86,7 +85,7 @@ export default function GooeyConnection({
             ctrl1.x,
             ctrl1.y,
             start2.x,
-            start2.y,
+            start2.y
           );
           context.closePath();
 
@@ -94,7 +93,7 @@ export default function GooeyConnection({
             startPosition.x,
             startPosition.y,
             endPosition.x,
-            endPosition.y,
+            endPosition.y
           );
           gradient.addColorStop(0, `${HONEY_COLOR}`);
           gradient.addColorStop(0.5, `${HONEY_COLOR}80`);

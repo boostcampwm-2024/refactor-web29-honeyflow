@@ -8,10 +8,10 @@ type getRoomNumberBody = {
 
 export async function getRoomNumber(
   type: "note" | "space",
-  spaceUrlPath: string | undefined,
+  spaceUrlPath: string | undefined
 ) {
   const response = await http.get<getRoomNumberBody>(
-    `/lb/${type}/${spaceUrlPath}`,
+    `/lb/${type}/${spaceUrlPath}`
   );
   return response.data;
 }

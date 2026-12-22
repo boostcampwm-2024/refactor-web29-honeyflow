@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import {
+import type {
   SelectedEdgeInfo,
   SelectedNodeInfo,
 } from "@/components/space/context-menu/type";
@@ -8,7 +8,7 @@ import {
 export default function useSpaceSelection() {
   const [selectedNode, setSelectNode] = useState<SelectedNodeInfo | null>(null);
   const [selectedEdge, setSelectedEdge] = useState<SelectedEdgeInfo | null>(
-    null,
+    null
   );
 
   const selectNode = ({ id, type, src }: SelectedNodeInfo) => {

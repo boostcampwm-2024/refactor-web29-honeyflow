@@ -7,7 +7,7 @@ import type { EditorView } from "@milkdown/kit/prose/view";
 export const placeholderCtx = createSlice("Type something...", "placeholder");
 export const placeholderTimerCtx = createSlice(
   [] as TimerType[],
-  "editorStateTimer",
+  "editorStateTimer"
 );
 export const PlaceholderReady = createTimer("PlaceholderReady");
 

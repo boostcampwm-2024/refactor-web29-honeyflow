@@ -1,18 +1,16 @@
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
+
 WORKDIR /app
-RUN apk add --no-cache python3 make g++ && npm install -g pnpm
+
+RUN npm install -g pnpm@11.7.0
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
-COPY ./tsconfig.json ./
-COPY ./packages/shared/ ./packages/shared/
-COPY ./packages/frontend/ ./packages/frontend/
+COPY packages/shared/package.json packages/shared/
+COPY packages/frontend/package.json packages/frontend/
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter frontend...
 
-RUN HUSKY=0 pnpm install --no-frozen-lockfile
-COPY ./packages/frontend/src ./packages/frontend/src
-COPY ./packages/frontend/public ./packages/frontend/public
-COPY ./packages/frontend/index.html ./packages/frontend
-COPY ./packages/frontend/vite.config.ts ./packages/frontend
-RUN cd ./packages/frontend && pnpm build
-
+COPY packages/shared packages/shared
+COPY packages/frontend packages/frontend
+RUN pnpm --filter frontend build
 
 FROM nginx:alpine AS production
 

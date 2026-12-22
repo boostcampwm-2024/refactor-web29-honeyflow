@@ -31,7 +31,7 @@
 [![NCP](https://img.shields.io/badge/NCP-03C75A?logo=naver&logoColor=fff)](#)
 [![Yjs](https://img.shields.io/badge/Y.js-646C80?)](#)
 
-[![Nest](https://img.shields.io/badge/Nest.js-%23E0234E.svg?logo=nestjs&logoColor=white)](#)
+[![Hono](https://img.shields.io/badge/Hono-%23E36002.svg?logo=hono&logoColor=white)](#)
 [![TypeORM](https://img.shields.io/badge/TypeORM-FE0803.svg?logo=typeorm&logoColor=white)](#)
 [![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?logo=mongodb&logoColor=white)](#)
 
@@ -150,7 +150,6 @@ Docker를 활용해 환경을 동일하게 유지하며 CI/CD 파이프라인을
 <br/>
 
 ## 🐝 팀 소개
-
 
 ### TEAM BUZZZZZ...✨
 

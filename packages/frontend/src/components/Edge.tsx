@@ -1,11 +1,10 @@
+import type Konva from "konva";
+import type { KonvaEventObject } from "konva/lib/Node";
 import { useEffect, useState } from "react";
 import { Circle, Group, Line, Text } from "react-konva";
+import type { Edge as EdgeData } from "shared/types";
 
-import Konva from "konva";
-import { KonvaEventObject } from "konva/lib/Node";
-import type { Edge } from "shared/types";
-
-type EdgeProps = Edge & Konva.LineConfig;
+type EdgeProps = EdgeData & Konva.LineConfig;
 
 const BUTTON_RADIUS = 12;
 
@@ -31,7 +30,7 @@ function EdgeEditButton({ points, onTap }: EdgeEditButtonProps) {
     if (!targetGroup) return;
 
     const targetEdge = targetGroup.children.find(
-      (konvaNode) => konvaNode.attrs.name === "edge",
+      (konvaNode) => konvaNode.attrs.name === "edge"
     );
 
     if (!targetEdge) return;
@@ -68,7 +67,7 @@ function EdgeEditButton({ points, onTap }: EdgeEditButtonProps) {
 function calculateOffsets(
   from: { x: number; y: number },
   to: { x: number; y: number },
-  radius: number,
+  radius: number
 ) {
   const dx = to.x - from.x;
   const dy = to.y - from.y;
@@ -113,8 +112,9 @@ export default function Edge({
     >
       <Line
         points={points}
-        stroke={"#D4AD2F"}
-        strokeWidth={isHovered ? 5 : 3}
+        stroke={"#DDBB55"}
+        strokeWidth={isHovered ? 4 : 2}
+        lineCap="round"
         opacity={isHovered ? 1 : 0.8}
         {...rest}
       ></Line>

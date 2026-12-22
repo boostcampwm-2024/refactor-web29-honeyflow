@@ -36,3 +36,14 @@ export type BreadcrumbItem = {
 export type BreadCrumb = {
   urlPaths: [];
 };
+
+export type NoteVersionSummary = {
+  /** 노트 ID, 생성 시각, 내용으로 만든 SHA-1 해시 */
+  hash: string;
+  createdAt: string;
+};
+
+export type NoteVersion = NoteVersionSummary & {
+  /** base64로 인코딩한 Yjs 문서 상태 */
+  content: string;
+};

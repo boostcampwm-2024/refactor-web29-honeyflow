@@ -1,7 +1,7 @@
-import React, { useRef } from "react";
-
-import Konva from "konva";
-import { KonvaEventObject } from "konva/lib/Node";
+import type Konva from "konva";
+import type { KonvaEventObject } from "konva/lib/Node";
+import type React from "react";
+import { useRef } from "react";
 
 import {
   ctrlWheelZoomStrategy,
@@ -9,7 +9,7 @@ import {
 } from "@/utils/zoomStrategies";
 
 interface UseZoomSpaceProps {
-  stageRef: React.RefObject<Konva.Stage>;
+  stageRef: React.RefObject<Konva.Stage | null>;
   scaleBy?: number;
   minScale?: number;
   maxScale?: number;
@@ -43,7 +43,7 @@ export function useZoomSpace({
 
       const dist = Math.sqrt(
         (touch1.clientX - touch2.clientX) ** 2 +
-          (touch1.clientY - touch2.clientY) ** 2,
+          (touch1.clientY - touch2.clientY) ** 2
       );
 
       if (lastDistRef.current !== null) {

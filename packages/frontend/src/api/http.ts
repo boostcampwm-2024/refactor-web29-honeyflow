@@ -16,7 +16,7 @@ type HttpResponse<T> = {
 
 async function http<T>(
   url: string,
-  config: RequestInit,
+  config: RequestInit
 ): Promise<HttpResponse<T>> {
   const request = new Request(url, {
     ...config,
@@ -44,21 +44,16 @@ async function http<T>(
   };
 }
 
-http.get = function <T>(url: string, config?: Omit<RequestInit, "method">) {
-  return http<T>(url, { ...config, method: "GET" });
-};
-http.post = function <T>(url: string, config?: Omit<RequestInit, "method">) {
-  return http<T>(url, { ...config, method: "POST" });
-};
-http.put = function <T>(url: string, config?: Omit<RequestInit, "method">) {
-  return http<T>(url, { ...config, method: "PUT" });
-};
-http.patch = function <T>(url: string, config?: Omit<RequestInit, "method">) {
-  return http<T>(url, { ...config, method: "PATCH" });
-};
-http.delete = function <T>(url: string, config?: Omit<RequestInit, "method">) {
-  return http<T>(url, { ...config, method: "DELETE" });
-};
+http.get = <T>(url: string, config?: Omit<RequestInit, "method">) =>
+  http<T>(url, { ...config, method: "GET" });
+http.post = <T>(url: string, config?: Omit<RequestInit, "method">) =>
+  http<T>(url, { ...config, method: "POST" });
+http.put = <T>(url: string, config?: Omit<RequestInit, "method">) =>
+  http<T>(url, { ...config, method: "PUT" });
+http.patch = <T>(url: string, config?: Omit<RequestInit, "method">) =>
+  http<T>(url, { ...config, method: "PATCH" });
+http.delete = <T>(url: string, config?: Omit<RequestInit, "method">) =>
+  http<T>(url, { ...config, method: "DELETE" });
 
 export type { HttpResponse };
 

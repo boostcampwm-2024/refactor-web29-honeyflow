@@ -1,8 +1,7 @@
+import type Konva from "konva";
 import { useCallback, useEffect, useRef } from "react";
 import { Layer } from "react-konva";
-
-import Konva from "konva";
-import { WebsocketProvider } from "y-websocket";
+import type { WebsocketProvider } from "y-websocket";
 
 import useYjsSpaceAwarenessStates from "@/hooks/useYjsSpaceAwareness";
 import { throttle } from "@/lib/utils";
@@ -22,7 +21,7 @@ export default function PointerLayer() {
     (position?: { x: number; y: number }) => {
       setLocalStateField?.("pointer", position || undefined);
     },
-    [setLocalStateField],
+    [setLocalStateField]
   );
 
   useEffect(() => {

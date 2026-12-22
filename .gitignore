@@ -16,6 +16,7 @@ dist-ssr
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
 .DS_Store
 *.suo
@@ -29,3 +30,11 @@ dist-ssr
 
 # develop
 */backend/docker.compose.yml
+
+# turbo
+.turbo
+
+# tsc
+*.tsbuildinfo
+
+storybook-static
