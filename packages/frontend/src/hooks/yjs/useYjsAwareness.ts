@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useSyncExternalStore } from "react";
 
-import { WebsocketProvider } from "y-websocket";
+import type { WebsocketProvider } from "y-websocket";
 
 type Awareness = WebsocketProvider["awareness"]; // 여기선 어쩔 수 없이 WebSocketProvider임을 특정
 
@@ -10,7 +10,7 @@ export default function useYjsAwarenessStates<
   const storeRef = useRef<{
     states: Map<number, S>;
     localState: S | undefined;
-  }>();
+  }>(undefined);
 
   if (!storeRef.current) {
     storeRef.current = {
@@ -44,7 +44,7 @@ export default function useYjsAwarenessStates<
       awareness?.on("change", handleOnChange);
       return () => awareness?.off("change", handleOnChange);
     },
-    [awareness],
+    [awareness]
   );
 
   const getSnapshot = useCallback(() => {
@@ -61,7 +61,7 @@ export default function useYjsAwarenessStates<
   const { states, localState } = useSyncExternalStore(
     subscribe,
     getSnapshot,
-    getSnapshot,
+    getSnapshot
   );
 
   return { localState, states, setLocalState, setLocalStateField };

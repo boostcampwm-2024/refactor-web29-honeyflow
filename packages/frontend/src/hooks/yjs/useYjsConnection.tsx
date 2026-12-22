@@ -16,57 +16,48 @@ export default function useYjsConnection(docName: string) {
   const [yProvider, setYProvider] = useState<Y.AbstractConnector>();
 
   useEffect(() => {
+    let isActive = true;
+    let provider: WebsocketProvider | undefined;
+
     setStatus("connecting");
 
-    const requestRoomNumber = async () => {
-      const response = await getRoomNumber("space", docName);
-      return response.server;
-    };
-
-    const initYjs = async () => {
-      const roomNumber = await requestRoomNumber();
+    const connect = async () => {
+      const { server } = await getRoomNumber("space", docName);
+      if (!isActive) return;
 
       const doc = new Y.Doc();
-      const provider = new WebsocketProvider(
-        `${WS_URL}/${roomNumber}/space`,
+      const connection = new WebsocketProvider(
+        `${WS_URL}/${server}/space`,
         docName,
-        doc,
+        doc
       );
+      provider = connection;
 
       setYDoc(doc);
-      setYProvider(provider);
+      setYProvider(connection);
 
-      const { awareness } = provider;
+      connection.on("status", (event) => {
+        if (event.status === "connected") {
+          connection.awareness.setLocalStateField("color", generateUserColor());
+        }
+        setStatus(event.status);
+      });
 
-      provider.on(
-        "status",
-        (event: { status: "connected" | "connecting" | "disconnected" }) => {
-          if (event.status === "connected") {
-            awareness.setLocalStateField("color", generateUserColor());
-          }
-          setStatus(event.status);
-        },
-      );
-
-      provider.once("connection-close", (event: CloseEvent) => {
-        if (event.code === 1008) {
-          provider.shouldConnect = false;
+      connection.once("connection-close", (event) => {
+        if (event?.code === 1008) {
+          connection.shouldConnect = false;
           setError(new Error("찾을 수 없거나 접근할 수 없는 스페이스예요."));
         }
       });
     };
 
-    initYjs();
+    connect().catch(() => {
+      if (isActive) setError(new Error("스페이스에 연결하지 못했어요."));
+    });
 
     return () => {
-      if (
-        yProvider &&
-        ((yProvider as WebsocketProvider).bcconnected ||
-          (yProvider as WebsocketProvider).wsconnected)
-      ) {
-        (yProvider as WebsocketProvider).disconnect();
-        (yProvider as WebsocketProvider).destroy();
-      }
+      isActive = false;
+      provider?.destroy();
       setYDoc(undefined);
       setYProvider(undefined);
       setError(undefined);

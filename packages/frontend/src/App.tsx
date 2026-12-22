@@ -1,25 +1,24 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { OverlayProvider } from "overlay-kit";
+import { BrowserRouter, Route, Routes } from "react-router";
 
 import "./App.css";
-import Editor from "./components/note/Editor.tsx";
-import { PromptDialogPortal } from "./lib/prompt-dialog.tsx";
 import Home from "./pages/Home.tsx";
+import NotePage from "./pages/Note.tsx";
 import NotFoundPage from "./pages/NotFound.tsx";
 import SpacePage from "./pages/Space.tsx";
 
 function App() {
   return (
-    <>
-      <PromptDialogPortal />
+    <OverlayProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/space/:spaceId" element={<SpacePage />} />
-          <Route path="/note/:noteId" element={<Editor />} />
+          <Route path="/note/:noteId" element={<NotePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
-    </>
+    </OverlayProvider>
   );
 }
 

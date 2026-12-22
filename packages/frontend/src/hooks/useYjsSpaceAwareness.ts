@@ -1,5 +1,5 @@
-import { SpaceAwarenessState } from "shared/types";
-import { WebsocketProvider } from "y-websocket";
+import type { SpaceAwarenessState } from "shared/types";
+import type { WebsocketProvider } from "y-websocket";
 
 import useYjsAwarenessStates from "./yjs/useYjsAwareness";
 

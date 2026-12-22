@@ -1,4 +1,4 @@
-import { RefObject } from "react";
+import type { RefObject } from "react";
 
 import useYjsConnection from "@/hooks/yjs/useYjsConnection";
 import { YjsStoreProvider } from "@/store/yjs";
@@ -7,7 +7,7 @@ import SpaceView from "./SpaceView";
 
 type YjsSpaceViewProps = {
   spaceId: string;
-  autofitTo?: Element | RefObject<Element>;
+  autofitTo?: Element | RefObject<Element | null>;
 };
 
 export default function YjsSpaceView({

@@ -1,5 +1,5 @@
-import { InfoIcon } from "lucide-react";
-
+import { CircleHelpIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   HoverCard,
   HoverCardContent,
@@ -42,21 +42,21 @@ const interactions = [
 export default function InteractionGuide() {
   return (
     <HoverCard>
-      <HoverCardTrigger>
-        <InfoIcon fill="#FFFFFF" />
+      <HoverCardTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="조작 방법">
+          <CircleHelpIcon />
+        </Button>
       </HoverCardTrigger>
-      <HoverCardContent align="end">
-        <div className="flex flex-col space-y-2">
-          <h2 className="text-lg font-bold">상호작용 가이드 🐝</h2>
-          <ul className="list-disc list-inside">
-            {interactions.map((interaction) => (
-              <li key={interaction.id}>
-                <span className="font-bold">{interaction.title}</span>:&nbsp;
-                {interaction.description}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <HoverCardContent align="end" sideOffset={12}>
+        <h2 className="text-sm font-semibold">조작 방법</h2>
+        <dl className="mt-3 grid gap-2.5 text-sm">
+          {interactions.map(({ id, title, description }) => (
+            <div key={id} className="flex justify-between gap-4">
+              <dt className="shrink-0 text-muted-foreground">{title}</dt>
+              <dd className="text-right">{description}</dd>
+            </div>
+          ))}
+        </dl>
       </HoverCardContent>
     </HoverCard>
   );

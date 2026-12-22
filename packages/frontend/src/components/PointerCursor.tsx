@@ -1,7 +1,6 @@
+import type Konva from "konva";
 import { memo, useCallback, useLayoutEffect, useRef } from "react";
 import { Group, Label, Path, Tag, Text } from "react-konva";
-
-import Konva from "konva";
 
 type PointerCursorProps = {
   position?: {

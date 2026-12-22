@@ -1,7 +1,6 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useState } from "react";
 import { Layer, Stage } from "react-konva";
-
-import type { Meta, StoryObj } from "@storybook/react";
 
 import SpaceNode from "./SpaceNode.tsx";
 

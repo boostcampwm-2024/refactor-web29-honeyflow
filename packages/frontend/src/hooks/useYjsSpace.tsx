@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { EdgeWithId, Node, SpaceData } from "shared/types";
+import type { EdgeWithId, Node, SpaceData } from "shared/types";
 import * as Y from "yjs";
 
 import { generateUniqueId } from "@/lib/utils";
@@ -70,7 +70,7 @@ export default function useYjsSpace() {
     const isSameEdgeExist = edges.some(
       (edge) =>
         (edge.from === toNodeId && edge.to === fromNodeId) ||
-        (edge.from === fromNodeId && edge.to === toNodeId),
+        (edge.from === fromNodeId && edge.to === toNodeId)
     );
 
     if (isSameEdgeExist) return;
@@ -102,7 +102,7 @@ export default function useYjsSpace() {
       // MEMO: nodeToEdge 같은 별도 구조로 저장한 뒤, 찾는 게 더 바람직할 것 같다.
       [...yEdges.entries()]
         .filter(
-          ([, edge]) => (edge && edge.from === nodeId) || edge.to === nodeId,
+          ([, edge]) => (edge && edge.from === nodeId) || edge.to === nodeId
         )
         .forEach(([edgeId]) => {
           yEdges.delete(edgeId);

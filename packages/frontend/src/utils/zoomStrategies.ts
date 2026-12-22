@@ -1,12 +1,12 @@
-import Konva from "konva";
-import { KonvaEventObject } from "konva/lib/Node";
+import type Konva from "konva";
+import type { KonvaEventObject } from "konva/lib/Node";
 
 export type ZoomStrategy = (
   event: KonvaEventObject<WheelEvent>,
   stage: Konva.Stage,
   scaleBy: number,
   minScale: number,
-  maxScale: number,
+  maxScale: number
 ) => void;
 
 export const ctrlWheelZoomStrategy: ZoomStrategy = (
@@ -14,7 +14,7 @@ export const ctrlWheelZoomStrategy: ZoomStrategy = (
   stage,
   scaleBy,
   minScale,
-  maxScale,
+  maxScale
 ) => {
   event.evt.preventDefault();
 
@@ -44,7 +44,7 @@ export const ctrlWheelZoomStrategy: ZoomStrategy = (
 
 export const defaultMoveViewStrategy = (
   event: KonvaEventObject<WheelEvent>,
-  stage: Konva.Stage,
+  stage: Konva.Stage
 ) => {
   const currentScale = stage.scaleX();
   stage.position({

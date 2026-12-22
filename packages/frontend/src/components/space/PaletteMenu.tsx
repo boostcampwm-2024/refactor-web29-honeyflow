@@ -1,7 +1,13 @@
+import {
+  Folder,
+  Image,
+  Link,
+  type LucideIcon,
+  NotebookPen,
+  X,
+} from "lucide-react";
 import { useEffect, useState } from "react";
-
-import { Folder, Image, Link, LucideIcon, NotebookPen, X } from "lucide-react";
-import { Node } from "shared/types";
+import type { Node } from "shared/types";
 
 import { circle, hexagon } from "@/assets/shapes";
 import { prompt } from "@/lib/prompt-dialog";
@@ -17,13 +23,13 @@ type PaletteButtonProps = {
 
 const buttonConfig: Record<
   PaletteButtonType,
-  { icon: LucideIcon; color: string }
+  { icon: LucideIcon; color: string; label: string }
 > = {
-  note: { icon: NotebookPen, color: "fill-yellow-300" },
-  image: { icon: Image, color: "fill-yellow-400" },
-  url: { icon: Link, color: "fill-yellow-500" },
-  close: { icon: X, color: "fill-yellow-200" },
-  subspace: { icon: Folder, color: "fill-yellow-400" },
+  note: { icon: NotebookPen, color: "fill-amber-200", label: "노트" },
+  image: { icon: Image, color: "fill-amber-300", label: "이미지" },
+  url: { icon: Link, color: "fill-amber-200", label: "링크" },
+  close: { icon: X, color: "fill-white", label: "닫기" },
+  subspace: { icon: Folder, color: "fill-amber-300", label: "하위 스페이스" },
 };
 
 const CONTAINER_SIZE = 160;
@@ -33,7 +39,7 @@ const MAX_ITEMS = 6;
 const CENTER_OFFSET = (CONTAINER_SIZE - BUTTON_SIZE) / 2;
 
 function PaletteButton({ variant, position, onClick }: PaletteButtonProps) {
-  const { icon: Icon, color } = buttonConfig[variant];
+  const { icon: Icon, color, label } = buttonConfig[variant];
   const [transform, setTransform] = useState("translate(0, 0)");
 
   useEffect(() => {
@@ -42,7 +48,7 @@ function PaletteButton({ variant, position, onClick }: PaletteButtonProps) {
     const updatePosition = () => {
       animationFrameId = requestAnimationFrame(() => {
         setTransform(
-          `translate(${position.left - CENTER_OFFSET}px, ${position.top - CENTER_OFFSET}px)`,
+          `translate(${position.left - CENTER_OFFSET}px, ${position.top - CENTER_OFFSET}px)`
         );
       });
     };
@@ -68,7 +74,10 @@ function PaletteButton({ variant, position, onClick }: PaletteButtonProps) {
       onClick={onClick}
     >
       <button
-        className="relative hover:scale-110 transition-transform"
+        type="button"
+        aria-label={label}
+        title={label}
+        className="relative rounded-full text-stone-800 drop-shadow-md transition-transform hover:scale-110 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         style={{
           width: BUTTON_SIZE,
           height: BUTTON_SIZE,
@@ -86,7 +95,7 @@ function PaletteButton({ variant, position, onClick }: PaletteButtonProps) {
           </path>
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <Icon className="w-6 h-6" />
+          <Icon className="size-5" />
         </div>
       </button>
     </div>
@@ -113,7 +122,7 @@ function getPositionByIndex(index: number): Position {
 export default function PaletteMenu({ items, onSelect }: PaletteMenuProps) {
   if (import.meta.env.MODE === "development" && items.length > MAX_ITEMS) {
     throw new Error(
-      `팔레트 메뉴는 ${MAX_ITEMS}개의 옵션만 표시할 수 있습니다.`,
+      `팔레트 메뉴는 ${MAX_ITEMS}개의 옵션만 표시할 수 있습니다.`
     );
   }
 

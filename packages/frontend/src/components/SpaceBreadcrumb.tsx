@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
-import { BreadcrumbItem as BreadcrumbItemData } from "shared/types";
+import type { BreadcrumbItem as BreadcrumbItemData } from "shared/types";
 
 import {
   Breadcrumb,
@@ -20,7 +20,7 @@ import {
 
 function splitSpacePaths(
   spacePaths: BreadcrumbItemData[],
-  itemCountToDisplay: number,
+  itemCountToDisplay: number
 ) {
   const itemCount = spacePaths.length;
 
@@ -105,7 +105,7 @@ export default function SpaceBreadcrumb({
   // [처음, (...중간...), 직전, 현재]
   const [firstSpacePath, hiddenSpacePaths, shownSpacePaths] = splitSpacePaths(
     spacePaths,
-    itemCountToDisplay,
+    itemCountToDisplay
   );
 
   return (

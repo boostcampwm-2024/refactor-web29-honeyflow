@@ -1,16 +1,16 @@
-import { useRef, useState } from "react";
-
-import { KonvaEventObject } from "konva/lib/Node";
+import type { KonvaEventObject } from "konva/lib/Node";
 import { Easings } from "konva/lib/Tween";
-import { Vector2d } from "konva/lib/types";
-import { Node } from "shared/types";
+import type { Vector2d } from "konva/lib/types";
+import { useRef, useState } from "react";
+import type { Node } from "shared/types";
 
-import { PaletteButtonType } from "@/components/space/PaletteMenu";
+import type { PaletteButtonType } from "@/components/space/PaletteMenu";
 import {
   findNearestNode,
   findOverlapNodes,
   getDistanceFromPoints,
 } from "@/lib/utils";
+import { NODE_HOLD_SHADOW, NODE_SHADOW } from "@/utils/nodeStyle";
 
 type DragState = {
   isDragging: boolean;
@@ -33,7 +33,7 @@ type SpaceActions = {
     type: Node["type"],
     parentNode: Node,
     position: Vector2d,
-    name?: string,
+    name?: string
   ) => void;
   createEdge: (fromNode: Node, toNode: Node) => void;
   updateNode: (nodeId: Node["id"], patch: Partial<Omit<Node, "id">>) => void;
@@ -44,7 +44,7 @@ const NODE_RADIUS = 64;
 
 export default function useSpaceInteractions(
   nodes: Node[],
-  spaceActions: SpaceActions,
+  spaceActions: SpaceActions
 ) {
   const [dragState, setDragState] = useState<DragState>({
     isDragging: false,
@@ -62,8 +62,8 @@ export default function useSpaceInteractions(
     animationEvent: null,
   });
 
-  const animationFrameId = useRef<number>();
-  const lastPositionRef = useRef<Vector2d | null>();
+  const animationFrameId = useRef<number | undefined>(undefined);
+  const lastPositionRef = useRef<Vector2d | null>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ====== Drag Handlers ======
@@ -160,7 +160,7 @@ export default function useSpaceInteractions(
 
   // ====== Move Handlers ======
   const getCircle = (
-    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>,
+    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>
   ) => {
     const group = e.target.getParent();
     const circle = group?.findOne("Circle");
@@ -169,20 +169,20 @@ export default function useSpaceInteractions(
 
   const setHoldingAnimation = (
     e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent> | null,
-    isActive: boolean,
+    isActive: boolean
   ) => {
     if (!e) return;
 
     getCircle(e)?.to({
       easing: Easings.EaseInOut,
-      shadowBlur: isActive ? 10 : 0,
+      ...(isActive ? NODE_HOLD_SHADOW : NODE_SHADOW),
       duration: 0.5,
     });
   };
 
   const startHold = (
     node: Node,
-    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>,
+    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>
   ) => {
     if (e.evt instanceof MouseEvent && e.evt.button === 2) {
       return;
@@ -227,7 +227,7 @@ export default function useSpaceInteractions(
   };
 
   const monitorHoldingPosition = (
-    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>,
+    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>
   ) => {
     if (!moveState.isHolding) return;
 
@@ -252,7 +252,7 @@ export default function useSpaceInteractions(
   };
 
   const endMove = (
-    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>,
+    e: KonvaEventObject<MouseEvent | TouchEvent | DragEvent>
   ) => {
     setHoldingAnimation(moveState.animationEvent, false);
     if (!moveState.isMoving) return;

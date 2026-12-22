@@ -1,7 +1,6 @@
+import type Konva from "konva";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { Circle, Group, Text } from "react-konva";
-
-import Konva from "konva";
 
 // FIXME: 이런 동작이 많이 필요할 것 같아 별도의 파일로 분리할 것
 function TextWithCenteredAnchor(props: Konva.TextConfig) {
@@ -44,7 +43,7 @@ const SpaceNode = forwardRef<Konva.Group, SpaceNodeProps>(
         <TextWithCenteredAnchor x={0} y={0} text={label} fill={textColor} />
       </Group>
     );
-  },
+  }
 );
 SpaceNode.displayName = "SpaceNode";
 

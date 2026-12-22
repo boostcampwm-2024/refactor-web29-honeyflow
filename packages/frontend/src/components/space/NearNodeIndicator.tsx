@@ -1,7 +1,7 @@
 import React from "react";
 import { Circle } from "react-konva";
 
-import { Node } from "shared/types";
+import type { Node } from "shared/types";
 
 type NearNodeIndicatorProps = {
   overlapNode: Node;
@@ -21,7 +21,7 @@ function NearNodeIndicator({ overlapNode }: NearNodeIndicatorProps) {
 
 function areEqual(
   prevProps: NearNodeIndicatorProps,
-  nextProps: NearNodeIndicatorProps,
+  nextProps: NearNodeIndicatorProps
 ) {
   return (
     prevProps.overlapNode.x === nextProps.overlapNode.x &&

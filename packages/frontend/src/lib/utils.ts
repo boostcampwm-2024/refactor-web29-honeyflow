@@ -1,9 +1,8 @@
-import { createContext, useContext } from "react";
-
 import { type ClassValue, clsx } from "clsx";
 import Konva from "konva";
-import { Vector2d } from "konva/lib/types";
-import { Node } from "shared/types";
+import type { Vector2d } from "konva/lib/types";
+import { createContext, useContext } from "react";
+import type { Node } from "shared/types";
 import { twMerge } from "tailwind-merge";
 
 export default {};
@@ -13,12 +12,12 @@ export function cn(...inputs: ClassValue[]) {
 
 type getDistanceFromPoints = (
   firstPoint: Vector2d | null,
-  secondPoint: Vector2d | null,
+  secondPoint: Vector2d | null
 ) => number;
 
 export const getDistanceFromPoints: getDistanceFromPoints = (
   firstPoint,
-  secondPoint,
+  secondPoint
 ) => {
   if (!firstPoint || !secondPoint) {
     return 0;
@@ -47,7 +46,7 @@ export const findOverlapNodes: findOverlapNodes = (dragPosition, nodes) => {
         y: node.y,
         width: 64 * 2,
         height: 64 * 2,
-      },
+      }
     );
 
     return isIntersects;
@@ -74,6 +73,7 @@ export const findNearestNode: findNearestNode = (position, overlapNodes) => {
 export function createSafeContext<T>(defaultValue?: T) {
   const MyContext = createContext<T | undefined>(defaultValue);
 
+  // biome-ignore lint/correctness/noComponentHookFactories: 모듈 최상위에서 컨텍스트마다 한 번만 호출한다.
   function useMyContext() {
     const context = useContext(MyContext);
 
@@ -99,7 +99,7 @@ export function generateUserColor(clientId: number = Math.random() * 999999) {
 
 export function throttle<T extends (...args: unknown[]) => unknown>(
   callback: T,
-  delay: number,
+  delay: number
 ) {
   let timer: null | number = null;
 

@@ -1,6 +1,5 @@
+import type { Vector2d } from "konva/lib/types";
 import { Circle } from "react-konva";
-
-import { Vector2d } from "konva/lib/types";
 
 import GooeyConnection from "./GooeyConnection";
 

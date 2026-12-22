@@ -1,10 +1,12 @@
+@reference "../../index.css";
+
 .milkdown {
-  @apply m-8 px-4 py-6;
+  @apply px-6 pb-40 pt-10;
 }
 
 .editor {
   @apply mx-auto max-w-2xl;
-  @apply prose;
+  @apply prose prose-stone;
 }
 
 /* 첫 번째 문단이 비어있을 때 초기 커서 위치에 대한 임시적인 수정사항 */
@@ -67,141 +69,84 @@
   line-height: 40px;
 }
 
-milkdown-code-block {
-  display: block;
-  position: relative;
-  margin: 20px 0;
+.milkdown-code-block {
+  @apply relative my-5 block rounded-lg border bg-muted/50;
 
-  .language-picker {
-    width: max-content;
-    position: absolute;
-    z-index: 1;
-    display: none;
-    padding-top: 8px;
+  .tools {
+    @apply flex items-center justify-between px-2 py-1.5 text-xs text-muted-foreground;
   }
 
-  .language-picker.show {
-    display: block;
+  .milkdown-icon {
+    @apply inline-flex;
   }
 
-  .language-button {
-    display: flex;
-    align-items: center;
+  .milkdown-icon svg {
+    @apply size-3.5;
   }
 
-  .search-box {
-    display: flex;
-    align-items: center;
+  .language-button,
+  .copy-button {
+    @apply flex items-center gap-1.5 rounded-md px-2 py-1 transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring;
   }
 
-  .search-box .clear-icon {
-    cursor: pointer;
-  }
-
-  .hidden {
-    display: none;
-  }
-
-  .cm-editor {
-    outline: none !important;
-  }
-
-  .language-button {
-    gap: 8px;
-    padding: 8px;
-    background: #FAF9F7;
-    border-radius: 8px;
-    font-size: 14px;
-    margin-bottom: 16px;
-  }
-
-  .language-button:hover {
-    background: #DED8D3;
-  }
-
-  .language-button .expand-icon {
-    transition: transform 0.2s ease-in-out;
-  }
-
-  .language-button .expand-icon svg {
-    width: 16px;
-    height: 16px;
+  .expand-icon {
+    @apply flex transition-transform motion-reduce:transition-none;
   }
 
   .language-button[data-expanded="true"] .expand-icon {
-    transform: rotate(180deg);
+    @apply rotate-180;
   }
 
-  .language-button .expand-icon svg:focus,
-  .language-button .expand-icon:focus-visible {
-    outline: none;
-  }
-
-  .list-wrapper {
-    background: #FAF9F7;
-    border-radius: 16px;
-    box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
-    width: 220px;
-  }
-
-  .language-list {
-    height: 356px;
-    overflow-y: auto;
-    margin: 0;
-    padding: 0;
-  }
-
-  .language-list-item {
-    cursor: pointer;
-    margin: 0;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 8px;
-    font-size: 12px;
-  }
-
-  .language-list-item .leading,
-  .language-list-item .leading svg {
-    width: 16px;
-    height: 16px;
+  .language-picker {
+    @apply absolute z-10 w-max pt-1;
   }
 
   .list-wrapper {
-    padding-top: 20px;
+    @apply w-56 overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-lg;
   }
 
   .search-box {
-    margin: 0 16px 12px;
-    background: white;
-    height: 32px;
-    border-radius: 4px;
-    outline: 2px solid #E5E0DC;
-    gap: 8px;
-    padding: 0 16px;
-    font-size: 12px;
+    @apply flex h-9 items-center gap-2 border-b px-3;
   }
 
-  .search-box .search-input {
-    width: 100%;
+  .search-icon,
+  .clear-icon {
+    @apply flex text-muted-foreground;
   }
 
-  .search-box .search-icon svg {
-    width: 16px;
-    height: 16px;
+  .clear-icon {
+    @apply cursor-pointer;
   }
 
-  .search-box .clear-icon svg {
-    width: 16px;
-    height: 16px;
+  .hidden {
+    @apply hidden;
   }
 
-  .search-box input {
-    background: transparent;
+  .search-input {
+    @apply w-full bg-transparent outline-hidden;
   }
 
-  .search-box input:focus {
-    outline: none;
+  .language-list {
+    @apply m-0 max-h-72 list-none overflow-y-auto p-1;
+  }
+
+  .language-list-item {
+    @apply m-0 cursor-pointer rounded-md px-2 py-1.5 hover:bg-accent focus-visible:bg-accent focus-visible:outline-hidden;
+  }
+
+  .language-list-item[aria-selected="true"] {
+    @apply bg-accent font-semibold text-accent-foreground;
+  }
+
+  .language-list-item.no-result {
+    @apply cursor-default text-muted-foreground hover:bg-transparent;
+  }
+
+  .codemirror-host {
+    @apply overflow-hidden rounded-b-lg;
+  }
+
+  .cm-editor {
+    @apply text-sm outline-hidden!;
   }
 }
